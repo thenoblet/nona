@@ -36,6 +36,7 @@ export const contentSections = [
   { key: "helpers", slug: "help", label: "Help on the day" },
   { key: "party", slug: "party", label: "Wedding party" },
   { key: "host", slug: "mc", label: "MC" },
+  { key: "traditional", slug: "traditional", label: "Traditional marriage" },
   { key: "story", slug: "story", label: "Our story" },
   { key: "liveStream", slug: "live-stream", label: "Live stream" },
 ] as const satisfies readonly { key: SectionKey; slug: string; label: string }[];

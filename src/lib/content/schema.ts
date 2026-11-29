@@ -291,6 +291,22 @@ const host = zod.object({
   hidden: zod.literal(true).optional(),
 });
 
+/**
+ * The traditional marriage, by personal invitation: a note under the celebrations on the home page
+ * and in the RSVP form, telling guests who'd like to join to call one of the helpers (Help on the
+ * day), who are the RSVP contacts. It is not a celebration guests reply to.
+ */
+const traditional = zod.object({
+  /** "Friday", "4", "December": the note shows "Fri 4 Dec" and "Friday 4 December". */
+  weekday: line,
+  day: line,
+  month: line,
+  title: line,
+  note: text,
+  /** Hides the note, after the day or if plans change. Left out rather than false, as the box saves it. */
+  hidden: zod.literal(true).optional(),
+});
+
 /** A place guests can stay, on the Where to stay page. */
 const stay = zod.object({
   name: line,
@@ -358,6 +374,7 @@ export const sectionSchemas = {
     });
   }),
   host,
+  traditional,
   story,
   liveStream: zod.object({
     url: zod
@@ -382,6 +399,7 @@ export type Venue = zod.infer<typeof venue>;
 export type FaqItem = zod.infer<typeof faqItem>;
 export type PartyMember = zod.infer<typeof partyMember>;
 export type Host = zod.infer<typeof host>;
+export type Traditional = zod.infer<typeof traditional>;
 export type TravelItem = zod.infer<typeof travelItem>;
 export type Stay = zod.infer<typeof stay>;
 export type Story = zod.infer<typeof story>;

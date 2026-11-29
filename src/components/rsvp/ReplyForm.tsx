@@ -2,10 +2,11 @@
 
 import { startTransition, useEffect, useRef, type FormEvent } from "react";
 import type { EventId } from "@/content/wedding";
-import type { Celebration, SiteContent } from "@/lib/content/schema";
+import type { Celebration, Helper, SiteContent, Traditional } from "@/lib/content/schema";
 import type { Answer } from "@/lib/data/types";
 import { Field, Select, TextInput } from "@/components/ui/Field";
 import { PillButton } from "@/components/ui/Button";
+import { showsTraditional, TraditionalFormNote } from "@/components/traditional/TraditionalNote";
 import { CelebrationChoice } from "./CelebrationChoice";
 import { partySizes, type RsvpState, type RsvpValues } from "./options";
 
@@ -25,6 +26,8 @@ function ErrorText({ id, children }: { id: string; children?: string }) {
 export function ReplyForm({
   celebrations,
   venues,
+  traditional,
+  contacts = [],
   state,
   pending,
   dispatch,
@@ -33,6 +36,9 @@ export function ReplyForm({
 }: {
   celebrations: Celebration[];
   venues: SiteContent["venues"];
+  /** The traditional marriage: a note after the questions, with who to call (`contacts`) to join. */
+  traditional?: Traditional;
+  contacts?: Helper[];
   state: RsvpState;
   pending: boolean;
   dispatch: (form: FormData) => void;
@@ -145,6 +151,12 @@ export function ReplyForm({
             />
           ))}
         </fieldset>
+        {/* Outside the questions: nothing here to answer. */}
+        {traditional && showsTraditional(traditional) ? (
+          <div className="mx-auto w-full max-w-xl px-4 pb-9 sm:px-8">
+            <TraditionalFormNote traditional={traditional} contacts={contacts} />
+          </div>
+        ) : null}
       </div>
 
       <div className={`${column} flex flex-col gap-5.5 pt-8 pb-28`}>

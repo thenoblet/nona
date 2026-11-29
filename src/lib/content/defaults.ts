@@ -1,4 +1,4 @@
-import { celebrations, faq, helpers, host, landmarks, liveStream, party, rsvp, schedule, stays, story, travel, venues } from "@/content/wedding";
+import { celebrations, faq, helpers, host, landmarks, liveStream, party, rsvp, schedule, stays, story, traditional, travel, venues } from "@/content/wedding";
 import { sectionSchemas, type SiteContent } from "./schema";
 
 /**
@@ -17,6 +17,7 @@ export const contentDefaults: SiteContent = {
   helpers: sectionSchemas.helpers.parse(helpers),
   party: sectionSchemas.party.parse(party),
   host: sectionSchemas.host.parse(host),
+  traditional: sectionSchemas.traditional.parse(traditional),
   story: sectionSchemas.story.parse(story),
   liveStream: sectionSchemas.liveStream.parse(liveStream),
   rsvp: sectionSchemas.rsvp.parse(rsvp),

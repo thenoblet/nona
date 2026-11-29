@@ -325,6 +325,30 @@ export const sectionSpecs: Record<ContentSectionKey, SectionSpec> = {
     ],
     hint: "Guests see him in a card under the wedding party on the home page, and as “Hosted by” on the reception in the order of the day. His photo is in Site photos.",
   },
+  traditional: {
+    layout: "groups",
+    groups: [
+      {
+        key: null,
+        legend: "The traditional marriage",
+        fields: [
+          { path: ["weekday"], label: "Weekday", kind: "text", span: 2 },
+          { path: ["day"], label: "Day", kind: "text", span: 2 },
+          { path: ["month"], label: "Month", kind: "text", span: 2 },
+          { path: ["title"], label: "Title", kind: "text", span: 6 },
+          {
+            path: ["note"],
+            label: "Note",
+            kind: "textarea",
+            span: 6,
+            hint: "The people to call are the ones in Help on the day.",
+          },
+          { path: ["hidden"], label: "Hide the note from the site", kind: "checkbox", span: 6 },
+        ],
+      },
+    ],
+    hint: "By personal invitation, so it is a note rather than a celebration guests reply to: under the celebrations on the home page, and in the RSVP form.",
+  },
   story: {
     layout: "groups",
     groups: [

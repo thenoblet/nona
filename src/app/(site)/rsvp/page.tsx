@@ -60,9 +60,11 @@ export default function RsvpPage() {
  */
 async function RsvpFormLoader() {
   await connection();
-  const { celebrations, venues, rsvp, helpers } = await getSiteContent();
+  const { celebrations, venues, rsvp, helpers, traditional } = await getSiteContent();
   if (!rsvp.open) return <RepliesClosed message={rsvp.closedMessage} />;
-  return <RsvpForm celebrations={celebrations} venues={venues} siteUrl={siteUrl()} helpers={helpers} />;
+  return (
+    <RsvpForm celebrations={celebrations} venues={venues} siteUrl={siteUrl()} helpers={helpers} traditional={traditional} />
+  );
 }
 
 async function InvitationLoader() {

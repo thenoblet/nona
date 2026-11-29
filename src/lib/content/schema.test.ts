@@ -425,3 +425,12 @@ describe("host", () => {
     expect(sectionSchemas.host.safeParse({ name: "MC", role: "Host", hidden: false }).success).toBe(false);
   });
 });
+
+describe("traditional", () => {
+  it("keeps the date, title and note, which may run over lines, and refuses an empty title", () => {
+    const traditional = { weekday: "Friday", day: "4", month: "December", title: "Our traditional marriage", note: "By invitation.\nCall us." };
+    expect(sectionSchemas.traditional.safeParse(traditional).success).toBe(true);
+    expect(sectionSchemas.traditional.safeParse({ ...traditional, title: " " }).success).toBe(false);
+    expect(sectionSchemas.traditional.safeParse({ ...traditional, hidden: false }).success).toBe(false);
+  });
+});
