@@ -197,6 +197,18 @@ export const host = {
   note: "He will guide you through the reception and let you know what comes next.",
 } as const;
 
+/**
+ * The traditional marriage, the day before the wedding. Invitations went out personally to family
+ * and close friends, so the site only says it is happening and who to call (Noblet, 29 Nov).
+ */
+export const traditional = {
+  weekday: "Friday",
+  day: "4",
+  month: "December",
+  title: "Our traditional marriage",
+  note: "Invitations went out personally to family and close friends. If you would like to join us, please call one of our RSVP contacts.",
+} as const;
+
 export const faq = [
   {
     question: "Can I bring a plus-one?",

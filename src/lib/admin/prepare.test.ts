@@ -71,6 +71,13 @@ describe("prepareSection", () => {
     });
   });
 
+  it("leaves out the traditional marriage's unticked hide box, and keeps a ticked one", () => {
+    const shown = prepareSection("traditional", { ...contentDefaults.traditional, hidden: undefined });
+    expect(shown).not.toHaveProperty("hidden");
+    expect(sectionSchemas.traditional.safeParse(shown).success).toBe(true);
+    expect(prepareSection("traditional", { ...contentDefaults.traditional, hidden: true })).toHaveProperty("hidden", true);
+  });
+
   it("leaves out the MC's empty line and an unticked hide box, and keeps a ticked one", () => {
     const shown = prepareSection("host", { name: "International MC", role: "Master of ceremonies", note: "  ", hidden: undefined });
     expect(shown).toEqual({ name: "International MC", role: "Master of ceremonies" });

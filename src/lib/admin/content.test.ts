@@ -35,6 +35,7 @@ describe("contentSections", () => {
       ["help", "Help on the day"],
       ["party", "Wedding party"],
       ["mc", "MC"],
+      ["traditional", "Traditional marriage"],
       ["story", "Our story"],
       ["live-stream", "Live stream"],
     ]);

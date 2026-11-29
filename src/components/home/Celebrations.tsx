@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { celebrationPlace } from "@/lib/content/place";
-import type { Celebration, SiteContent } from "@/lib/content/schema";
+import type { Celebration, Helper, SiteContent, Traditional } from "@/lib/content/schema";
 import { PillAnchor, TextLink } from "@/components/ui/Button";
 import { Halo } from "@/components/ui/Halo";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/Typography";
+import { showsTraditional, TraditionalNote } from "@/components/traditional/TraditionalNote";
 
 const tilts = ["-0.8deg", "0.6deg", "-0.4deg"];
 
@@ -68,7 +69,21 @@ function CelebrationCard({
   );
 }
 
-export function Celebrations({ celebrations, venues }: { celebrations: Celebration[]; venues: SiteContent["venues"] }) {
+/**
+ * The celebration cards, then, when `traditional` is given, the note on the traditional marriage with
+ * who to call to join (`contacts`).
+ */
+export function Celebrations({
+  celebrations,
+  venues,
+  traditional,
+  contacts = [],
+}: {
+  celebrations: Celebration[];
+  venues: SiteContent["venues"];
+  traditional?: Traditional;
+  contacts?: Helper[];
+}) {
   return (
     <section id="celebrations" className="bg-tray px-5 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-30">
       <div className="mx-auto flex max-w-[1160px] flex-col gap-14 sm:gap-16">
@@ -81,6 +96,11 @@ export function Celebrations({ celebrations, venues }: { celebrations: Celebrati
             <CelebrationCard key={celebration.id} celebration={celebration} venues={venues} index={index} />
           ))}
         </div>
+        {traditional && showsTraditional(traditional) ? (
+          <Reveal>
+            <TraditionalNote traditional={traditional} contacts={contacts} />
+          </Reveal>
+        ) : null}
         <Reveal className="flex flex-col items-center gap-3 text-center sm:gap-3.5">
           <p className="m-0 font-serif text-xl text-mocha italic sm:text-[22px]">Every part of the day, hour by hour</p>
           <Link

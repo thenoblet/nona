@@ -64,7 +64,7 @@ async function Home({ searchParams }: { searchParams: PageProps<"/home">["search
             <HeroBefore photo={photos["home-hero"]} />
             <InvitationLetter rsvp={rsvp} band={photos["invitation-band"]} />
             <Story story={story} photos={photos} />
-            <Celebrations celebrations={celebrations} venues={venues} />
+            <Celebrations celebrations={celebrations} venues={venues} traditional={content.traditional} contacts={content.helpers} />
             <MapSection venues={venues} landmarks={landmarks} />
             <Colours />
             <Party party={party} photos={photos} host={content.host} />
