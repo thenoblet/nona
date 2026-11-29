@@ -7,6 +7,8 @@ import type { Answer } from "@/lib/data/types";
 import { Field, Select, TextInput } from "@/components/ui/Field";
 import { PillButton } from "@/components/ui/Button";
 import { CelebrationChoice } from "./CelebrationChoice";
+import { contentDefaults } from "@/lib/content/defaults";
+import { TraditionalNoteRsvp } from "@/components/home/TraditionalNote";
 import { partySizes, type RsvpState, type RsvpValues } from "./options";
 
 const column = "mx-auto w-full max-w-xl px-5 sm:px-8";
@@ -144,6 +146,7 @@ export function ReplyForm({
               onChange={(answer) => onAnswer(celebration.id, answer)}
             />
           ))}
+          <TraditionalNoteRsvp contacts={contentDefaults.helpers} />
         </fieldset>
       </div>
 

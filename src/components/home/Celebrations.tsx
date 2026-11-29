@@ -7,6 +7,8 @@ import { Halo } from "@/components/ui/Halo";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/Typography";
+import { contentDefaults } from "@/lib/content/defaults";
+import { TraditionalNoteHome } from "./TraditionalNote";
 
 const tilts = ["-0.8deg", "0.6deg", "-0.4deg"];
 
@@ -81,6 +83,9 @@ export function Celebrations({ celebrations, venues }: { celebrations: Celebrati
             <CelebrationCard key={celebration.id} celebration={celebration} venues={venues} index={index} />
           ))}
         </div>
+        <Reveal>
+          <TraditionalNoteHome contacts={contentDefaults.helpers} />
+        </Reveal>
         <Reveal className="flex flex-col items-center gap-3 text-center sm:gap-3.5">
           <p className="m-0 font-serif text-xl text-mocha italic sm:text-[22px]">Every part of the day, hour by hour</p>
           <Link
