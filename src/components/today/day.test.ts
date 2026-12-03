@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { contentDefaults } from "@/lib/content/defaults";
 import type { Celebration, ScheduleItem } from "@/lib/content/schema";
-import { currentItem, inProgrammeOrder, itemStarts, programmeNow, stateOf } from "./day";
+import { currentItem, dayLabel, inProgrammeOrder, itemStarts, programmeNow, stateOf } from "./day";
 
 // The built-in celebrations, without the end times the built-in text sets, so each item's own limits show.
 const celebrations: Celebration[] = structuredClone(contentDefaults.celebrations).map((celebration) => ({
@@ -102,5 +102,15 @@ describe("inProgrammeOrder", () => {
       { celebration: "ceremony", title: "Vows" },
     ];
     expect(inProgrammeOrder(mixed).map((item) => item.title)).toEqual(["Arrive", "Vows", "Toast", "Dinner"]);
+  });
+});
+
+describe("dayLabel", () => {
+  it("names the white wedding's day, and Friday itself on the Friday of the traditional marriage", () => {
+    expect(dayLabel(celebrations)).toBe("Saturday · 5 Dec");
+    expect(dayLabel(celebrations, at("2026-12-04", "11:00"))).toBe("Friday · 4 Dec");
+    expect(dayLabel(celebrations, saturday("10:15"))).toBe("Saturday · 5 Dec");
+    // The wedding night still goes by Saturday.
+    expect(dayLabel(celebrations, sunday("01:00"))).toBe("Saturday · 5 Dec");
   });
 });

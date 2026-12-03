@@ -6,10 +6,21 @@ const DAY = 24 * 60 * MINUTE;
 /** The longest an item shows as happening now when nothing after it has a time. */
 const LONGEST_ITEM = 4 * 60 * MINUTE;
 
-/** The white wedding's day, as "Saturday · 5 Dec". */
-export function dayLabel(celebrations: Celebration[]): string {
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/**
+ * The day the wedding-day pages name, as "Saturday · 5 Dec": the white wedding's. Before it, on the
+ * Friday of the traditional marriage, it is that day itself ("Friday · 4 Dec"), so the pages never
+ * say Saturday on Friday. After midnight on Saturday the wedding night still goes by Saturday.
+ */
+export function dayLabel(celebrations: Celebration[], now?: Date): string {
   const celebration = celebrations.find((entry) => entry.id === "ceremony") ?? celebrations[0];
   if (!celebration) return "";
+  // Ghana is GMT all year, so its date is the UTC date.
+  if (now && celebration.date && now.toISOString().slice(0, 10) < celebration.date) {
+    return `${WEEKDAYS[now.getUTCDay()]} · ${now.getUTCDate()} ${MONTHS[now.getUTCMonth()]}`;
+  }
   return `${celebration.weekday} · ${Number(celebration.day)} ${celebration.month.slice(0, 3)}`;
 }
 

@@ -328,8 +328,8 @@ const story = zod.object({
   forever: zod.object({ when: line, title: line, text }),
 });
 
-/** The first day of the wedding weekend, "2026-12-05". */
-const weddingDay = wedding.weekendStart.slice(0, 10);
+/** The white wedding's day, "2026-12-05": replies are asked for before it. */
+const weddingDay = wedding.whiteWeddingDay;
 
 const rsvp = zod.object({
   open: zod.boolean(),
