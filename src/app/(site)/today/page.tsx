@@ -28,7 +28,7 @@ export default function TodayPage() {
   return (
     <main className="flex min-h-dvh flex-col bg-white">
       <TodayLayout
-        dayLabel={<ByDay fallback={<span className="inline-block h-3 w-24 animate-pulse rounded-full bg-white/10" />} render={(content) => dayLabel(content.celebrations)} />}
+        dayLabel={<ByDay fallback={<span className="inline-block h-3 w-24 animate-pulse rounded-full bg-white/10" />} render={(content, now) => dayLabel(content.celebrations, now)} />}
         happeningNow={
           <ByDay
             fallback={<div className="h-16 animate-pulse rounded-full bg-white/10" />}

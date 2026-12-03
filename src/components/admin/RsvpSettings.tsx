@@ -8,7 +8,7 @@ import { parseIssues, type SaveState } from "@/lib/admin/content";
 const NOT_SAVED = "That didn't save. Check the connection, reload the page and try again.";
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** The last day the date picker offers: the day before the wedding. */
-const lastReplyBy = new Date(Date.parse(wedding.weekendStart) - DAY_MS).toISOString().slice(0, 10);
+const lastReplyBy = new Date(Date.parse(wedding.whiteWeddingDay) - DAY_MS).toISOString().slice(0, 10);
 
 type Notice = { text: string; tone: "ok" | "bad" };
 type FieldErrors = { replyBy?: string; closedMessage?: string };

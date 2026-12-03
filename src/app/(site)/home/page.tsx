@@ -53,7 +53,7 @@ async function Home({ searchParams }: { searchParams: PageProps<"/home">["search
   const live = liveStreamState(content, now);
   const mode: Mode = resolveMode(now, params.mode);
   const current = mode === "day" ? currentItem(schedule, celebrations, now) : undefined;
-  const todayLabel = dayLabel(celebrations);
+  const todayLabel = dayLabel(celebrations, now);
 
   return (
     <>

@@ -29,12 +29,17 @@ export const wedding = {
   region: "Ashanti",
   /** The reply-by date until the couple set one in the admin; pages read `rsvp.replyBy`. */
   rsvpBy: "2026-11-20",
-  /** The wedding weekend starts at midnight on 5 Dec (Ghana is GMT all year). */
-  weekendStart: "2026-12-05T00:00:00Z",
+  /**
+   * The wedding weekend starts at midnight on Friday 4 Dec, the traditional marriage, and runs
+   * through Saturday's white wedding and reception (Noblet, 3 Dec). Ghana is GMT all year.
+   */
+  weekendStart: "2026-12-04T00:00:00Z",
+  /** The white wedding's day: a reply-by date must come before it. */
+  whiteWeddingDay: "2026-12-05",
   /** The after version starts at 05:00 on Sunday 6 Dec, once Saturday night is over. */
   weekendEnd: "2026-12-06T05:00:00Z",
-  /** Countdown target. */
-  countdownTo: "2026-12-05T00:00:00Z",
+  /** Countdown target: the start of the wedding weekend, when the site turns to its wedding-day version. */
+  countdownTo: "2026-12-04T00:00:00Z",
 } as const;
 
 export const venues = {

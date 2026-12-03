@@ -3,7 +3,8 @@ import { wedding } from "@/content/wedding";
 /**
  * The homepage has three versions and the date picks one:
  * - before: the invitation
- * - day: the wedding day (5 December, until 05:00 the next morning), photo sharing first
+ * - day: the wedding days (from midnight on Friday 4 December, the traditional marriage, through
+ *   Saturday 5 and until 05:00 on Sunday), photo sharing first
  * - after: the thank-you page with the full album
  */
 export type Mode = "before" | "day" | "after";
