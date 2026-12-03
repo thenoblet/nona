@@ -114,6 +114,15 @@ describe("the upload store", () => {
     ]);
   });
 
+  it("takes an MKV that Chrome types by Matroska's registered name, video/matroska", () => {
+    const { store } = storeWithPreviews();
+    pick(store, "gallery", picked("episode.mkv", "video/matroska"));
+
+    const [episode] = store.getSnapshot().items;
+    expect(episode.failure).toBeNull();
+    expect([episode.contentType, episode.kind]).toEqual(["video/x-matroska", "video"]);
+  });
+
   it("shows one shot from the camera on the camera card, and anything else as a batch", () => {
     const { store } = storeWithPreviews();
     expect(store.getSnapshot().view).toEqual({ kind: "none" });

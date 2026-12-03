@@ -194,12 +194,14 @@ const TYPE_BY_EXTENSION: Record<string, string> = {
   weba: "audio/webm",
 };
 
-// Older names some phones still give the album's types.
+// Other names browsers give the album's types: older ones some phones still use, and Matroska's
+// registered name (RFC 9559), which Chrome gives an MKV.
 const TYPE_ALIASES: Record<string, string> = {
   "image/jpg": "image/jpeg",
   "image/pjpeg": "image/jpeg",
   "video/x-m4v": "video/mp4",
   "video/3gp": "video/3gpp",
+  "video/matroska": "video/x-matroska",
 };
 
 function extensionOf(name: string): string {
