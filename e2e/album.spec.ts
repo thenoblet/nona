@@ -159,9 +159,20 @@ test.describe("the album", () => {
       expect(served).toEqual(seeded.slice(0, 30).map((moment) => moment.id));
 
       const page = await context.newPage();
+      // The album asks for its next page once the grid's end is within 1200 px, which on this phone
+      // can be before any scroll: hold that request until the first page has been counted.
+      let releaseNextPage = () => {};
+      const nextPageHeld = new Promise<void>((resolve) => {
+        releaseNextPage = resolve;
+      });
+      await page.route(/\/api\/album\?.*cursor=/, async (route) => {
+        await nextPageHeld;
+        await route.continue();
+      });
       await page.goto("/album?mode=before");
       await expect(page.getByRole("main").getByText("31 moments")).toBeVisible();
       await expect(tiles(page)).toHaveCount(30);
+      releaseNextPage();
       await tiles(page).last().scrollIntoViewIfNeeded();
       await page.mouse.wheel(0, 4000);
       await expect(tiles(page)).toHaveCount(31, { timeout: 15_000 });
